@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONCORE | Premium Fitness Club</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0a0a0a;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --red: #ff3838;
+    --dark: #111;
+    --gray: #999;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #0a0a0a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.btn {
+    background: var(--red);
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-block;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+    transform: translateY(-3px);
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background:
+    linear-gradient(90deg, #080808 15%, rgba(0,0,0,.6) 65%, rgba(0,0,0,.3)),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(50px, 8vw, 100px);
+    line-height: 1.05;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: #bbb;
+    max-width: 500px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.tag {
+    color: var(--red);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px 8%;
+    background: #151515;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.stat h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 40px;
+    color: var(--red);
+}
+
+.stat p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #151515;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--gray);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.pricing {
+    background: #111;
+}
+
+.price-card {
+    padding: 40px 30px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: #0a0a0a;
+}
+
+.price-card.featured {
+    border: 2px solid var(--red);
+}
+
+.price {
+    font-family: 'Oswald', sans-serif;
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+.price span {
+    font-size: 16px;
+    color: var(--gray);
+}
+
+.price-card ul {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.price-card li {
+    padding: 12px 0;
+    color: #bbb;
+    border-bottom: 1px solid #222;
+}
+
+.price-card li::before {
+    content: "✓ ";
+    color: var(--red);
+}
+
+.cta {
+    text-align: center;
+    background:
+    linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.8)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&q=85')
+    center/cover;
+}
+
+.cta h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(40px, 6vw, 65px);
+    margin: 20px 0;
+}
+
+.cta p {
+    color: #bbb;
+    margin-bottom: 30px;
+}
+
+footer {
+    padding: 40px 8%;
+    text-align: center;
+    background: #050505;
+    color: #777;
+}
+
+footer .logo {
+    color: white;
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    section {
+        padding: 70px 6%;
+    }
+
+    .section-title h2 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">IRON<span>CORE</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#programs">Programs</a>
+        <a href="#pricing">Membership</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">NO EXCUSES. JUST RESULTS.</div>
+        <h1>BUILD YOUR<br><span>STRONGER</span> SELF.</h1>
+        <p>
+            Welcome to IRONCORE Fitness Club.
+            Train with expert coaches, modern equipment,
+            and a community that pushes you to become better.
+        </p>
+        <a href="#pricing" class="btn">EXPLORE MEMBERSHIP →</a>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <h2>2500+</h2>
+        <p>Happy Members</p>
+    </div>
+    <div class="stat">
+        <h2>35+</h2>
+        <p>Expert Trainers</p>
+    </div>
+    <div class="stat">
+        <h2>50+</h2>
+        <p>Fitness Programs</p>
+    </div>
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Fitness Lifestyle</p>
+    </div>
+</div>
+
+<section id="programs">
+    <div class="section-title">
+        <div class="tag">WHAT WE OFFER</div>
+        <h2>TRAIN YOUR WAY</h2>
+        <p>Find your strength. Discover your potential.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" alt="Strength training gym">
+            <div class="card-content">
+                <h3>Strength Training</h3>
+                <p>Modern equipment and expert guidance to help you develop strength and confidence.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=80" alt="Cardio workout">
+            <div class="card-content">
+                <h3>Cardio & Fitness</h3>
+                <p>Enjoy energetic workouts designed to improve stamina and overall fitness.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Yoga and flexibility training">
+            <div class="card-content">
+                <h3>Yoga & Mobility</h3>
+                <p>Improve flexibility, balance, and recovery with guided movement sessions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing" id="pricing">
+    <div class="section-title">
+        <div class="tag">MEMBERSHIP PLANS</div>
+        <h2>INVEST IN YOURSELF</h2>
+        <p>Choose the membership that fits your lifestyle.</p>
+    </div>
+
+    <div class="cards">
+        <div class="price-card">
+            <h3>STARTER</h3>
+            <div class="price">₹999<span>/month</span></div>
+            <ul>
+                <li>Gym access</li>
+                <li>Standard equipment</li>
+                <li>Locker facilities</li>
+                <li>Fitness assessment</li>
+            </ul>
+            <a href="#contact" class="btn">GET STARTED</a>
+        </div>
+
+        <div class="price-card featured">
+            <h3>PREMIUM</h3>
+            <div class="price">₹1,999<span>/month</span></div>
+            <ul>
+                <li>All Starter benefits</li>
+                <li>Personal trainer sessions</li>
+                <li>Group fitness classes</li>
+                <li>Workout guidance</li>
+            </ul>
+            <a href="#contact" class="btn">GO PREMIUM</a>
+        </div>
+
+        <div class="price-card">
+            <h3>ELITE</h3>
+            <div class="price">₹2,999<span>/month</span></div>
+            <ul>
+                <li>All Premium benefits</li>
+                <li>Priority trainer access</li>
+                <li>Personalized coaching</li>
+                <li>Premium facilities</li>
+            </ul>
+            <a href="#contact" class="btn">JOIN ELITE</a>
+        </div>
+    </div>
+</section>
+
+<section class="cta" id="contact">
+    <div class="tag">YOUR JOURNEY STARTS HERE</div>
+    <h2>READY TO GET STRONGER?</h2>
+    <p>Come visit us and experience the IRONCORE difference.</p>
+    <a href="https://wa.me/919876543210?text=Hi%2C%20I%20am%20interested%20in%20joining%20IRONCORE%20Gym"
+       class="btn" target="_blank" rel="noopener">
+       JOIN NOW ON WHATSAPP
+    </a>
+</section>
+
+<footer>
+    <div class="logo">IRON<span>CORE</span></div>
+    <p>Premium Fitness Club | Ludhiana, Punjab</p>
+    <p>© 2026 IRONCORE FITNESS. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
